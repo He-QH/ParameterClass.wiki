@@ -283,4 +283,4 @@ private void propertyGrid1_PropertyValueChanged(object sender, PropertyValueChan
 
 
 
-
+## 最后，如果有多个产品，且有的参数相同，有的参数不同，则通过继承参数类的方法
