@@ -1,6 +1,5 @@
 # 参数类
-
-namespace PortScanPlugin
+`namespace PortScanPlugin
 {
     [XmlInclude(typeof(PortScanSetting))]//指定在XML序列化或反序列化过程中需要包含的类型
     public class PortScanSetting
@@ -107,6 +106,7 @@ namespace PortScanPlugin
         }
     }
 }
+`
 
 
 
