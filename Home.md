@@ -1,9 +1,13 @@
 # 参数类
-`namespace PortScanPlugin
+
+```
+    
+     namespace PortScanPlugin
 {
     [XmlInclude(typeof(PortScanSetting))]//指定在XML序列化或反序列化过程中需要包含的类型
     public class PortScanSetting
     {
+
         private double _intervalDay;
         private int _tempPort;
         private int _showMode;
@@ -12,7 +16,6 @@
         ////要求不序列化Speed属性
         //[XmlIgnore]
         //public int Speed { get; set; }
-
         [Category("临时端口"), Description("管理员临时开放的端口"), DisplayName("TempPort")]
         public int TempPort
         {
@@ -106,7 +109,7 @@
         }
     }
 }
-`
+```
 
 
 
@@ -119,8 +122,8 @@
 
 
 ## 序列化类
- class XMLSerializationHelper
-    {
+```
+ class XMLSerializationHelper{
         /// <summary>
         /// 从XML文件通过反序列初始化对象
         /// </summary>
@@ -142,12 +145,10 @@
                     t = new T();
                     return t;
                 }
-
                 using (FileStream fsReader = File.OpenRead(filePath))
                 {
                     t = (T)xmlSerializer.Deserialize(fsReader);
                 }
-               
             }
             catch (Exception ex)
             {
@@ -191,7 +192,7 @@
             return false;
         }
     }
-
+```
 
 
 
@@ -201,6 +202,7 @@
 
 
 ## 通过不同的子路径，为不同的产品生成不同的类对象
+```
  private static string configFileFolder;
     private string recipeName;
 
@@ -232,7 +234,7 @@
     {
         return Path.Combine(configFileFolder, recipeName);
     }
-
+```
 
 
 
@@ -245,7 +247,7 @@
 ### 方法一：
 
 在属性的set中调用LogChange方法
-
+```
  public int Value
     {
         get { return _value; }
@@ -263,13 +265,13 @@
         // 这里可以实现日志记录逻辑，例如写入文件或发送到日志服务器
         Console.WriteLine(message);
     }
-
+```
 
 
 ### 方法二：
 
 在PropertyGrid控件的值发生改变的事件中记录log
-
+```
 private void propertyGrid1_PropertyValueChanged(object sender, PropertyValueChangedEventArgs e)
 {
     // 获取属性名、旧值和新值
@@ -280,7 +282,7 @@ private void propertyGrid1_PropertyValueChanged(object sender, PropertyValueChan
     // 在这里实现你的日志记录逻辑
     Console.WriteLine($"Property '{changedProperty}' changed from: {oldValue} to: {newValue}");
 }
-
+```
 
 
 ## 最后，如果有多个产品，且有的参数相同，有的参数不同，则通过继承参数类的方法
