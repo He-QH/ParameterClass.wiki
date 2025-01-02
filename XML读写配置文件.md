@@ -1,5 +1,6 @@
 # XML读写配置文件：
 ## 写文件
+```
   private void WriteConfig(string key, string value)
         {
             string _configFilePath = Application.StartupPath + "//PortScanConfig.xml";
@@ -45,7 +46,9 @@
                 MessageBox.Show($"发生错误: {ex.Message}", "错误", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+```
 ## 读文件
+```
         private void ReadConfig()
         {
             string xmlFilePath = Application.StartupPath + "//PortScanConfig.xml";
@@ -110,3 +113,4 @@
                 }
             }
         }
+```
