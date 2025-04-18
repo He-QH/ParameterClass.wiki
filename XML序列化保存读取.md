@@ -286,3 +286,89 @@ private void propertyGrid1_PropertyValueChanged(object sender, PropertyValueChan
 
 
 ## 最后，如果有多个产品，且有的参数相同，有的参数不同，则通过继承参数类的方法
+
+
+## 在PropertyGrid中以下拉框的形式显示自定义类型
+```
+约束自定义类型例子：
+public class PortHelper
+{
+    public static List<int> GetLocalPorts()//获取本地端口号
+    {
+        List<int> ports = new List<int>();
+
+        IPGlobalProperties ipGlobalProperties = IPGlobalProperties.GetIPGlobalProperties();
+        IPEndPoint[] tcpEndPoints = ipGlobalProperties.GetActiveTcpListeners();
+        IPEndPoint[] udpEndPoints = ipGlobalProperties.GetActiveUdpListeners();
+
+        foreach (IPEndPoint endPoint in tcpEndPoints)
+        {
+            ports.Add(endPoint.Port);
+        }
+
+        foreach (IPEndPoint endPoint in udpEndPoints)
+        {
+            ports.Add(endPoint.Port);
+        }
+
+        return ports;
+    }
+}
+
+public class Setting
+{
+    private int _port;
+
+    [TypeConverter(typeof(PortConverter))]
+    [Category("网络设置")]
+    [DisplayName("端口号")]
+    [Description("要连接的本地端口号")]   
+ public int Port
+    {
+        get { return _port; }
+        set { _port = value; }
+    }
+}
+//TypeConverter 是 System.ComponentModel 命名空间中的一个抽象类。它的主要作用是将一种数据类型转换为另一种数据类型
+public class PortConverter : TypeConverter//自定义的类型转换器，用于在属性网格（PropertyGrid）中提供标准值支持
+{
+
+//方法返回 true，表示该转换器支持标准值。这意味着在属性网格中，用户可以选择预定义的标准值，而不是手动输入任意值
+    public override bool GetStandardValuesSupported(ITypeDescriptorContext context)
+    {
+        return true;
+    }
+
+//返回一个 StandardValuesCollection集合，其中包含从 PortHelper.GetLocalPorts() 获取的本地端口列表。
+//这些端口将作为标准值显示在属性网格中，供用户选择
+    public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context)
+    {
+
+        List<int> ports = PortHelper.GetLocalPorts();
+        return new StandardValuesCollection(ports);
+    }
+
+//返回 false 表示用户可以选择标准值之外的值。如果返回 true，则用户只能选择标准值
+    public override bool GetStandardValuesExclusive(ITypeDescriptorContext context)
+    {
+        return false;
+    }
+}
+
+public class MainForm : Form
+{
+    private PropertyGrid propertyGrid;
+
+    public MainForm()
+    {
+        propertyGrid = new PropertyGrid
+        {
+            Dock = DockStyle.Fill
+        };
+
+        Setting setting = new Setting();
+        propertyGrid.SelectedObject = setting;
+
+        this.Controls.Add(propertyGrid);
+    }
+```
