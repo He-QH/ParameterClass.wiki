@@ -33,7 +33,8 @@
                 _tempPort = value;
             }
         }
-
+//[Browsable(false)]//标记该属性在PropertyGrid中不可见
+   // public string InternalProperty { get; set; }
         [Category("参数设置"), Description("对本地端口扫描的间隔时间，单位天"), DisplayName("IntervalTime")]
         public double IntervalTime
         {
