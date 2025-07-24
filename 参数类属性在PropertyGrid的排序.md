@@ -1,5 +1,5 @@
 # 定义排序类
-继承ExpandableObjectConverter，ExpandableObjectConverter是一个 类型转换器（TypeConverter）主要用途是 让复杂对象在属性网格（如  PropertyGrid）中以可展开的形式显示。其中有GetPropertiesSupported方法，确定是否支持展开；有PropertyDescriptorCollection方法，可以用于筛选、排序属性。
+继承ExpandableObjectConverter，ExpandableObjectConverter是一个 类型转换器（TypeConverter的子类）主要用途是 让复杂对象在属性网格（如  PropertyGrid）中以可展开的形式显示。其中有GetPropertiesSupported方法，确定是否支持展开；有PropertyDescriptorCollection方法，可以用于筛选、排序属性。
 在这个类中筛选有排序标签的属性，然后根据这些属性的标签序号和属性名称进行排序。
 
 # 定义排序标签类
