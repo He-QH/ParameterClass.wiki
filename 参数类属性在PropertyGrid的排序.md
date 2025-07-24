@@ -11,4 +11,5 @@
 
 
 
-# ArrayList 的 Sort 方法可以对 ArrayList 中的元素进行排序。前提是ArrayList 中的元素类型实现了 IComparable 接口，那么 Sort 方法会使用这些元素的 CompareTo 方法来进行排序。如果没有实现 IComparable 接口，将会导致一个 InvalidOperationException异常。
+# Sort方法需要IComparable 接口
+ArrayList 的 Sort 方法可以对 ArrayList 中的元素进行排序。前提是ArrayList 中的元素类型实现了 IComparable 接口，那么 Sort 方法会使用这些元素的 CompareTo 方法来进行排序。如果没有实现 IComparable 接口，将会导致一个 InvalidOperationException异常。
